@@ -68,8 +68,8 @@ Mod page checklist:
 
 - Requirements: none hard. Mention **Gears** (mod 4017) as optional for the settings menu.
 - Tick **"contains a DLL"** and state that **EasyAntiCheat must be off**.
-- Disclose the **AI-generated audio** (ElevenLabs) and AI-assisted code, as the description
-  in `nexus/description.bbcode` already does.
+- Disclose the **AI-generated audio** (ElevenLabs, paid plan, voice designed by tags rather
+  than cloned) and the AI-assisted code, as `nexus/description.bbcode` already does.
 - Description: paste `nexus/description.bbcode` into the **BBCode** view of the editor, not
   the rich-text view, after replacing the `%%IMG_*%%` placeholders (see `nexus/README.md`).
 

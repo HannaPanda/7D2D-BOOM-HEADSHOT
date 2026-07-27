@@ -37,15 +37,15 @@ page's strongest asset.
   `BOOMHEADSHOT/ModSettings.xml` and `src/dll/BoomHeadshot.cs` on purpose, since the mod
   page cannot read them.
 
-## Before publishing
+## Audio provenance
 
-Two things to settle that are not technical:
+Settled, recorded here so it does not have to be re-derived:
 
-- **The audio.** The clip is ElevenLabs output. Whether it may be redistributed inside a
-  free public mod depends on the plan it was generated under and on the terms attached to
-  the specific voice. Worth confirming before upload rather than after a takedown.
-- **The catchphrase.** "Boom headshot" comes from *Pure Pwnage* (FPSDoug, 2004). The
-  description credits it as an homage. If the voice was deliberately modelled on that
-  performance, that is a stronger claim than a generic line and deserves a second look.
-
-Neither blocks a private or personal release; both matter for a public Nexus page.
+- The clip is **ElevenLabs** output, generated on a **paid plan**, which covers commercial
+  use and redistribution of the generated audio. Attribution to ElevenLabs is a free-tier
+  requirement and does not apply.
+- The voice was **designed from tags**, not cloned from a recording, so it is not a
+  likeness of any person and in particular not of FPSDoug.
+- "Boom headshot" is credited to *Pure Pwnage* in the description as an homage. That is
+  courtesy, not a licensing obligation: a short catchphrase carries no protection on its
+  own, and the delivery here is an independent generated voice.

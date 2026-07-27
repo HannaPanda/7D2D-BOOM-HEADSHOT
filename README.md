@@ -79,9 +79,10 @@ ffmpeg -y -i src/audio/BOOM_HEADSHOT.mp3 -acodec pcm_s16le -ar 44100 -ac 1 \
 
 ## AI-generated content
 
-The voice line was generated with **ElevenLabs** text-to-speech; code, XML and the
-translations were written with the help of Anthropic's Claude and reviewed before release.
-See the disclosure section in [`nexus/description.bbcode`](nexus/description.bbcode).
+The voice line was generated with **ElevenLabs** text-to-speech, from a voice designed by
+tags rather than cloned from a recording. Code, XML and the translations were written with
+the help of Anthropic's Claude and reviewed before release. See the disclosure section in
+[`nexus/description.bbcode`](nexus/description.bbcode).
 
 ## Credits
 
@@ -91,5 +92,5 @@ See the disclosure section in [`nexus/description.bbcode`](nexus/description.bbc
 
 ## License
 
-MIT - see [LICENSE](LICENSE). The license covers the code and configuration; the audio
-clip is redistributed under the terms of the service that generated it.
+MIT - see [LICENSE](LICENSE). The license covers the code and configuration. The audio clip
+was generated on a paid ElevenLabs plan, which covers commercial use and redistribution.
