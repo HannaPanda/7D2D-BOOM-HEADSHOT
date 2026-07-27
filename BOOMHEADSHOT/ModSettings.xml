@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModSettings>
+  <Global>
+    <Tab name="BoomHeadshot" displayKey="uiBoomHeadshotTab" tooltipKey="tipBoomHeadshotTab">
+      <Category name="Sound" displayKey="uiBoomHeadshotCategory" tooltipKey="tipBoomHeadshotCategory">
+        <Switch name="Enabled" displayKey="uiBoomHeadshotEnabled" tooltipKey="tipBoomHeadshotEnabled" defaultValue="True" leftValue="False" rightValue="True" />
+        <Slider name="Chance" displayKey="uiBoomHeadshotChance" tooltipKey="tipBoomHeadshotChance" defaultValue="10">
+          <Property increment="1" minValue="0" maxValue="100" type="incrementalValuesInt" />
+        </Slider>
+        <Slider name="Volume" displayKey="uiBoomHeadshotVolume" tooltipKey="tipBoomHeadshotVolume" defaultValue="100">
+          <Property increment="5" minValue="0" maxValue="100" type="incrementalValuesInt" />
+        </Slider>
+      </Category>
+    </Tab>
+  </Global>
+  <World />
+</ModSettings>
