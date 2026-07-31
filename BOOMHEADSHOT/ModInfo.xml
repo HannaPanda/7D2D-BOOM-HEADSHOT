@@ -2,9 +2,9 @@
 <xml>
 	<Name value="BOOMHEADSHOT" />
 	<DisplayName value="BOOM HEADSHOT" />
-	<Description value="Plays a 'BOOM HEADSHOT!!' sound bite on a headshot kill. Chance (default 10%) and volume are configurable in the Gears mod settings menu when Gears is installed." />
+	<Description value="Plays a 'BOOM HEADSHOT!!' sound bite on a headshot kill. Voice (male, female or your own WAV), chance (default 10%) and volume are configurable in the Gears mod settings menu when Gears is installed." />
 	<Author value="hannapanda" />
-	<Version value="1.0.0.0" compat="3.0" />
+	<Version value="1.1.0.0" compat="3.0" />
 	<Website value="" />
 	<SkipWithAntiCheat value="false" />
 </xml>

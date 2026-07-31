@@ -30,6 +30,12 @@ one has cost real debugging time.
 - Set `UsedInMainMenu` to `x` for anything visible before a world is loaded. Gears settings
   are reachable from the main menu, so every row in this mod sets it.
 - UTF-8, with or without BOM. Umlauts, CJK and Cyrillic are fine.
+- **A line break is the two-character sequence `\n`, never a real newline.** The reader is
+  line based, so an embedded newline - which a correct CSV writer would happily quote -
+  breaks the row. This is the vanilla convention: 1399 rows of the game's own
+  `Data/Config/Localization.csv` use `\n`, none use a quoted multi-line field
+  (`Localization.WriteCsv` even converts `\n` back on save). In the Python generator that
+  means writing `\\n`.
 
 ## Gears
 
@@ -39,6 +45,12 @@ one has cost real debugging time.
   or `incrementalValuesFloat` with `increment`/`minValue`/`maxValue`), `<Selector>`
   (`arrayValues`). Every one of them exposes its value as a **string** through
   `IGlobalValueSetting.CurrentValue`, so parse defensively and fall back to the C# default.
+- **There is no text-input control.** The complete set is `ISliderGlobalSetting`,
+  `ISwitchGlobalSetting`, `ISelectorGlobalSetting`, `IColorSelectorGlobalSetting`,
+  `IControlBindingSetting`. Anything that needs a free-form value (a file path, a name)
+  needs a convention outside the settings menu - this mod uses a fixed drop folder.
+- **`allowedValues` are rendered verbatim**, not localized: Gears calls `Localization.Get`
+  only for display names and tooltips. Put the explanation in the tooltip.
 - Gears itself requires **Quartz**. That is Gears' problem, not this mod's, but it is why a
   user who "installed Gears" may still see nothing.
 
@@ -82,5 +94,21 @@ check and is expected for every 7DTD mod.
   interleaved array. Getting this wrong changes pitch and length.
 - Do not scale playback volume by `OptionsOverallAudioVolumeLevel`: the game already applies
   it through `AudioListener.volume`, so doing it again scales twice.
-- ffmpeg conversion used for the shipped clip:
+- ffmpeg conversion used for the shipped clips:
   `ffmpeg -y -i in.mp3 -acodec pcm_s16le -ar 44100 -ac 1 out.wav`.
+- **Walk the RIFF chunks; a WAV header is not 44 bytes.** ffmpeg writes a `LIST`/`INFO`
+  chunk between `fmt ` and `data` often enough that a fixed offset silently reads metadata
+  as audio. Chunks are word aligned: `pos = body + size + (size & 1)`.
+- **`WAVE_FORMAT_EXTENSIBLE` (`0xFFFE`) is still PCM.** The real format code sits in the
+  first two bytes of the SubFormat GUID at `fmt +24`. Rejecting `0xFFFE` outright rejects
+  ordinary files from encoders that use it for >2 channels or >16 bit.
+
+## User files
+
+- The game's user data folder is `GameIO.GetUserGameDataDir()`
+  (`%APPDATA%\7DaysToDie` by default, and redirected by `-UserDataFolder`). Use it - not the
+  mod folder - for anything the player supplies, so a mod update does not delete it.
+- Do **not** put such a folder under the user data `Mods/` subfolder: the game scans that
+  for mods.
+- Anything read from a player-supplied file must state *why* it was rejected. A silent
+  fallback and a broken mod look identical from the outside.

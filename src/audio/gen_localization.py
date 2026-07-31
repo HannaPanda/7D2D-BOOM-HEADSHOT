@@ -105,6 +105,62 @@ ENTRIES = {
         "schinese": "完全开启或关闭音效。",
         "tchinese": "完全開啟或關閉音效。",
     },
+    "uiBoomHeadshotVoice": {
+        "english": "Voice",
+        "german": "Stimme",
+        "spanish": "Voz",
+        "french": "Voix",
+        "italian": "Voce",
+        "japanese": "ボイス",
+        "koreana": "음성",
+        "polish": "Głos",
+        "brazilian": "Voz",
+        "russian": "Голос",
+        "turkish": "Ses",
+        "schinese": "语音",
+        "tchinese": "語音",
+    },
+    # The selector shows its raw values (Gears does not localize allowedValues), so the
+    # tooltip is where "Custom" gets explained.
+    "tipBoomHeadshotVoice": {
+        "english": "Which voice shouts. Custom plays your own WAV files from the BOOMHEADSHOT "
+                   "folder in the 7 Days to Die user data directory - with several files in "
+                   "there, one is drawn at random every time.",
+        "german": "Welche Stimme ruft. Custom spielt deine eigenen WAV-Dateien aus dem Ordner "
+                  "BOOMHEADSHOT im 7-Days-to-Die-Benutzerdatenverzeichnis - liegen mehrere "
+                  "drin, wird jedes Mal neu ausgelost.",
+        "spanish": "Qué voz grita. Custom reproduce tus propios archivos WAV desde la carpeta "
+                   "BOOMHEADSHOT en el directorio de datos de usuario de 7 Days to Die; si hay "
+                   "varios, se elige uno al azar cada vez.",
+        "french": "Quelle voix crie. Custom joue vos propres fichiers WAV depuis le dossier "
+                  "BOOMHEADSHOT du répertoire de données utilisateur de 7 Days to Die ; s'il y "
+                  "en a plusieurs, un est tiré au hasard à chaque fois.",
+        "italian": "Quale voce urla. Custom riproduce i tuoi file WAV dalla cartella "
+                   "BOOMHEADSHOT nella directory dati utente di 7 Days to Die; se ce ne sono "
+                   "più di uno, ogni volta ne viene estratto uno a caso.",
+        "japanese": "どの声で叫ぶか。Custom は 7 Days to Die のユーザーデータフォルダー内の "
+                    "BOOMHEADSHOT フォルダーにある自分の WAV ファイルを再生します。複数ある場合は"
+                    "毎回ランダムに選ばれます。",
+        "koreana": "어떤 목소리로 외칠지 선택합니다. Custom은 7 Days to Die 사용자 데이터 폴더의 "
+                   "BOOMHEADSHOT 폴더에 있는 내 WAV 파일을 재생하며, 여러 개가 있으면 매번 "
+                   "무작위로 하나를 고릅니다.",
+        "polish": "Który głos krzyczy. Custom odtwarza twoje własne pliki WAV z folderu "
+                  "BOOMHEADSHOT w katalogu danych użytkownika 7 Days to Die - jeśli jest ich "
+                  "kilka, za każdym razem losowany jest jeden.",
+        "brazilian": "Qual voz grita. Custom reproduz os seus próprios arquivos WAV da pasta "
+                     "BOOMHEADSHOT no diretório de dados de usuário do 7 Days to Die; havendo "
+                     "vários, um é sorteado a cada vez.",
+        "russian": "Какой голос кричит. Custom воспроизводит ваши собственные WAV-файлы из папки "
+                   "BOOMHEADSHOT в каталоге пользовательских данных 7 Days to Die; если файлов "
+                   "несколько, каждый раз выбирается случайный.",
+        "turkish": "Hangi sesin bağıracağı. Custom, 7 Days to Die kullanıcı verisi klasöründeki "
+                   "BOOMHEADSHOT klasöründen kendi WAV dosyalarını çalar; birden fazla varsa her "
+                   "seferinde rastgele biri seçilir.",
+        "schinese": "由哪个声音喊出。Custom 会播放 7 Days to Die 用户数据目录下 BOOMHEADSHOT "
+                    "文件夹中你自己的 WAV 文件；放多个时每次随机抽一个。",
+        "tchinese": "由哪個聲音喊出。Custom 會播放 7 Days to Die 使用者資料目錄下 BOOMHEADSHOT "
+                    "資料夾中你自己的 WAV 檔案；放多個時每次隨機抽一個。",
+    },
     "uiBoomHeadshotChance": {
         "english": "Chance (%)",
         "german": "Chance (%)",
@@ -164,6 +220,28 @@ ENTRIES = {
         "turkish": "Sesin seviyesi. Oyunun genel ses seviyesinin üzerine uygulanır.",
         "schinese": "音效音量。在游戏总音量的基础上叠加。",
         "tchinese": "音效音量。在遊戲總音量的基礎上疊加。",
+    },
+    # In-game popup shown when voice = Custom but the file is missing or unusable.
+    # {0} is filled by the mod with the technical reason (English, includes the path).
+    # Keep the placeholder: the text goes through String.Format, and a stray { or }
+    # anywhere in a translation would throw instead of showing the message.
+    # The line break is the two-character sequence \n, not a real newline - that is the
+    # vanilla convention (1399 rows in the game's own Localization.csv use it) and the
+    # CSV reader is line based, so an embedded newline would break the row.
+    "msgBoomHeadshotCustomFailed": {
+        "english": "BOOM HEADSHOT: your custom sound cannot be used, playing the male voice instead.\\n{0}",
+        "german": "BOOM HEADSHOT: Dein eigener Sound ist nicht nutzbar, es spielt die männliche Stimme.\\n{0}",
+        "spanish": "BOOM HEADSHOT: tu sonido personalizado no se puede usar; suena la voz masculina.\\n{0}",
+        "french": "BOOM HEADSHOT : votre son personnalisé est inutilisable, la voix masculine est jouée.\\n{0}",
+        "italian": "BOOM HEADSHOT: il tuo suono personalizzato non è utilizzabile, viene riprodotta la voce maschile.\\n{0}",
+        "japanese": "BOOM HEADSHOT: カスタムサウンドを使用できないため、男性ボイスを再生します。\\n{0}",
+        "koreana": "BOOM HEADSHOT: 사용자 지정 사운드를 사용할 수 없어 남성 음성을 재생합니다.\\n{0}",
+        "polish": "BOOM HEADSHOT: twojego własnego dźwięku nie da się użyć, odtwarzany jest głos męski.\\n{0}",
+        "brazilian": "BOOM HEADSHOT: seu som personalizado não pode ser usado; a voz masculina será tocada.\\n{0}",
+        "russian": "BOOM HEADSHOT: ваш собственный звук использовать нельзя, играет мужской голос.\\n{0}",
+        "turkish": "BOOM HEADSHOT: kendi sesin kullanılamıyor, erkek ses çalınıyor.\\n{0}",
+        "schinese": "BOOM HEADSHOT：无法使用你的自定义音效，改为播放男声。\\n{0}",
+        "tchinese": "BOOM HEADSHOT：無法使用你的自訂音效，改為播放男聲。\\n{0}",
     },
 }
 

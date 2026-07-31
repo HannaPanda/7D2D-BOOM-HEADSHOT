@@ -37,7 +37,13 @@ jobs:
           test -f BOOMHEADSHOT/ModSettings.xml
           test -f BOOMHEADSHOT/BoomHeadshot.dll
           test -f BOOMHEADSHOT/Resources/BOOM_HEADSHOT.wav
+          test -f BOOMHEADSHOT/Resources/BOOM_HEADSHOT_FEMALE.wav
           test -f BOOMHEADSHOT/Config/Localization.csv
+          # both shipped clips must be real RIFF/WAVE, not LFS stubs or renamed mp3s
+          for w in BOOMHEADSHOT/Resources/*.wav; do
+            test "$(head -c 4 "$w")" = "RIFF"
+            test "$(dd if="$w" bs=1 skip=8 count=4 2>/dev/null)" = "WAVE"
+          done
           # the DLL must be a real assembly, not a truncated/LFS-stub file
           test "$(head -c 2 BOOMHEADSHOT/BoomHeadshot.dll)" = "MZ"
           # localization is loaded ONLY from Localization.csv; a .txt would be dead weight
@@ -62,13 +68,15 @@ jobs:
           files: dist/*.zip
           generate_release_notes: true
           body: |
-            7 Days to Die V3.0. Plays a "BOOM HEADSHOT!!" sound bite on a headshot kill,
-            10% of the time by default.
+            Plays a "BOOM HEADSHOT!!" sound bite on a headshot kill, 10% of the time by
+            default. **Tested on V 3.0.0, V 3.0.1 and V 3.1.0.**
 
             - Requires EasyAntiCheat **off** (Harmony DLL).
             - [Gears](https://www.nexusmods.com/7daystodie/mods/4017) is **optional**: with it
-              you get in-game settings for on/off, chance and volume; without it the mod runs
-              on its built-in defaults.
+              you get in-game settings for on/off, voice (male / female / your own WAV),
+              chance and volume; without it the mod runs on its built-in defaults.
+            - Custom voice: drop WAV files into `%APPDATA%\7DaysToDie\BOOMHEADSHOT\` - one is
+              picked at random on every headshot.
             - Client-side, safe to add or remove mid-save.
 
             Installable with MO2 or Vortex (drop the zip in, or extract into `Mods/`).

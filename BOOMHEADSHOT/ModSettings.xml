@@ -4,6 +4,9 @@
     <Tab name="BoomHeadshot" displayKey="uiBoomHeadshotTab" tooltipKey="tipBoomHeadshotTab">
       <Category name="Sound" displayKey="uiBoomHeadshotCategory" tooltipKey="tipBoomHeadshotCategory">
         <Switch name="Enabled" displayKey="uiBoomHeadshotEnabled" tooltipKey="tipBoomHeadshotEnabled" defaultValue="True" leftValue="False" rightValue="True" />
+        <Selector name="Voice" displayKey="uiBoomHeadshotVoice" tooltipKey="tipBoomHeadshotVoice" defaultValue="Male" wrap="true">
+          <Property type="arrayValues" allowedValues="Male,Female,Custom" />
+        </Selector>
         <Slider name="Chance" displayKey="uiBoomHeadshotChance" tooltipKey="tipBoomHeadshotChance" defaultValue="10">
           <Property increment="1" minValue="0" maxValue="100" type="incrementalValuesInt" />
         </Slider>

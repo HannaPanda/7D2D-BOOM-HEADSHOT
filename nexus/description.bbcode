@@ -1,11 +1,14 @@
 [center][size=6][b][color=#ff8a50]B O O M   H E A D S H O T[/color][/b][/size]
 [size=4][i]Somebody had to say it.[/i][/size]
 
-[img]%%IMG_HERO%%[/img][/center]
+[img]https://raw.githubusercontent.com/HannaPanda/7D2D-BOOM-HEADSHOT/refs/heads/main/nexus/images/HeadshotHero.jpg[/img][/center]
 
 You line up the shot. The head comes off. And every now and then, a voice says what you were already thinking.
 
 [b]BOOM HEADSHOT[/b] plays a sound bite when you kill something with a headshot. Not every time: [b]10% by default[/b], because a joke you hear on every zombie stops being a joke by day three.
+
+[center][youtube]H2DeWbkMPXw[/youtube]
+[i]All three voices - male, female, and a custom one. Chance is turned up to 100% in the video so every kill fires; the default is 10%.[/i][/center]
 
 [center][color=#ff8a50]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
 
@@ -13,6 +16,7 @@ You line up the shot. The head comes off. And every now and then, a voice says w
 [list]
 [*]Fires on a [b]fatal head hit[/b] you dealt. Guns, bows, crossbows, melee, anything the game counts as a headshot.
 [*][b]10% chance by default[/b], so it stays a punchline instead of a nuisance.
+[*][b]Male, female, or your own sounds.[/b] Two clips ship with the mod; the third option plays WAV files you drop into a folder - as many as you like, one drawn at random every time.
 [*]Only [b]your[/b] kills count, and never your own death.
 [*]Zombies, animals, bandits, NPCs, other players: all of them qualify.
 [/list]
@@ -21,6 +25,7 @@ You line up the shot. The head comes off. And every now and then, a voice says w
 With [url=https://www.nexusmods.com/7daystodie/mods/4017][b]Gears[/b][/url] installed you get a settings page under [i]Mods ▸ BOOM HEADSHOT[/i], reachable from the main menu or the ESC menu:
 [list]
 [*][b]Enabled[/b] - on or off.
+[*][b]Voice[/b] - Male, Female or Custom.
 [*][b]Chance[/b] - 0 to 100%, in steps of 1.
 [*][b]Volume[/b] - 0 to 100%, on top of your normal game volume.
 [/list]
@@ -28,12 +33,37 @@ Settings are read on every kill, so a slider you move now takes effect on the ne
 
 [quote]Gears is [b]optional[/b]. Without it the mod simply runs at 10% and full volume. Nothing breaks, nothing errors, you just do not get the menu.[/quote]
 
-[center][img]%%IMG_SETTINGS%%[/img][/center]
+[center][img]https://raw.githubusercontent.com/HannaPanda/7D2D-BOOM-HEADSHOT/refs/heads/main/nexus/images/HeadshotOptions.jpg[/img]
+[i]The settings page, with Chance turned up for the video.[/i][/center]
+
+[center][color=#ff8a50]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[size=5][b][color=#ff8a50]Use your own sounds[/color][/b][/size]
+Set [b]Voice[/b] to [b]Custom[/b] and put WAV files here:
+[code]%APPDATA%\7DaysToDie\BOOMHEADSHOT\[/code]
+The mod creates that folder on first start and writes the full path into the log. It is in your user data folder, not the mod folder, so a mod update will not delete it.
+[list]
+[*][b]Every WAV in that folder counts[/b], whatever it is called - and one is [b]picked at random on every headshot[/b]. Drop in five and you get five punchlines. A single file is usually just called [i]custom.wav[/i].
+[*]Add, remove or swap files [b]while the game is running[/b] - the next headshot picks up the change.
+[*]Any uncompressed WAV works: 8/16/24-bit or 32-bit float, 1-8 channels, 4-192 kHz, up to 25 MB each.
+[/list]
+Turn anything else into a WAV with ffmpeg:
+[code]ffmpeg -i "yourfile.mp3" -acodec pcm_s16le -ar 44100 -ac 1 "%APPDATA%\7DaysToDie\BOOMHEADSHOT\custom.wav"[/code]
+
+[quote]If one of your files is not really a WAV (an MP3 renamed to .wav is spotted and named as such), uses a compressed codec, or is damaged, the mod [b]tells you exactly what is wrong[/b] in the log and just skips that one - the rest keep playing. Only when nothing usable is left does it say so on screen and fall back to the male voice. It does not go quiet on you without an explanation.[/quote]
+
+[center][color=#ff8a50]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[size=5][b][color=#ff8a50]Got a voice idea? Send it.[/color][/b][/size]
+I have an [b]ElevenLabs subscription[/b] and I am happy to generate more voices for this mod. If you have a funny idea - a line, a delivery, an accent, a completely different kind of shout - leave it in the comments and I will have a go at it.
+
+[b]One thing I will not do: clone a real person's voice.[/b] Every voice in this mod is designed from tags, not copied from a recording of anyone. If you specifically want somebody's actual voice, that is your own project - and the [b]Custom[/b] option is there so you can do it locally, on your own machine, without anyone else having to host it.
 
 [center][color=#ff8a50]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
 
 [size=5][b][color=#ff8a50]Requirements[/color][/b][/size]
 [list]
+[*][b]Tested on V 3.0.0, V 3.0.1 and V 3.1.0.[/b] Those are the versions this build was actually launched and played on - not a guess at "3.x".
 [*][b]EasyAntiCheat must be off.[/b] This mod ships a Harmony DLL. Single-player and private servers.
 [*][url=https://www.nexusmods.com/7daystodie/mods/4017][b]Gears[/b][/url] - [b]optional[/b], only for the settings menu. Gears itself needs Quartz.
 [*][b]Multiplayer:[/b] client-side. Install it wherever you want to hear the sound. No server install needed, no other player is affected.
@@ -47,7 +77,7 @@ Settings are read on every kill, so a slider you move now takes effect on the ne
 Safe to add or remove mid-save. It touches no blocks, items, recipes or entities: it listens for a kill and plays a sound.
 
 [size=5][b][color=#ff8a50]Performance[/color][/b][/size]
-One Harmony prefix on the kill path, which does four cheap checks and returns. The audio clip is loaded once, the first time it actually plays. There is no per-frame work of any kind.
+One Harmony prefix on the kill path, which does four cheap checks and returns. Each audio clip is decoded once, the first time it actually plays, and kept. There is no per-frame work of any kind.
 
 [center][color=#ff8a50]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
 
@@ -57,7 +87,7 @@ The settings menu is translated into 13 languages: English, German, Spanish, Fre
 [size=5][b][color=#ff8a50]AI-Generated Content - Full Disclosure[/color][/b][/size]
 Parts of this mod were produced with AI assistance. In the interest of transparency:
 [list]
-[*][b]The voice line[/b] was generated with [b]ElevenLabs[/b] text-to-speech, from a voice designed by tags. It is not a recording of a person and not a clone of anyone's voice.
+[*][b]Both voice lines[/b] were generated with [b]ElevenLabs[/b] text-to-speech, from voices designed by tags. They are not recordings of people and not clones of anyone's voice.
 [*][b]Code, configuration and the 13 translations[/b] were written with the help of Anthropic's Claude, and reviewed before release.
 [/list]
 The mod design, testing and final decisions are the author's.

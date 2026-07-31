@@ -4,24 +4,45 @@
 then paste it into the mod page's description field (the Nexus editor has a **BBCode**
 toggle - paste into that, not the rich-text view, or the tags get escaped).
 
-## Image placeholders
+## Images
 
-The file contains two `%%IMG_*%%` placeholders. Nexus cannot host an image from a
-description alone, it has to exist in the mod page's **Images** tab first:
+Same setup as the Adamant repo: the description **hotlinks the screenshots straight out of
+this repo**, so a new one is a commit and not a round trip through the Nexus Images tab:
 
-1. Mod page → **Images** → upload the screenshot.
-2. Open the uploaded image, copy its **direct image URL**
-   (`https://staticdelivery.nexusmods.com/mods/.../images/....jpg`).
-3. Replace the placeholder with that URL.
+```
+https://raw.githubusercontent.com/HannaPanda/7D2D-BOOM-HEADSHOT/refs/heads/main/nexus/images/<file>
+```
 
-| Placeholder | What to shoot |
+| File | What it shows |
 |---|---|
-| `%%IMG_HERO%%` | The thumbnail people judge the mod by. A zombie head mid-explosion at point-blank range, or the crosshair on a head with the shot about to land. Sound mods are hard to screenshot, so sell the moment, not the feature. |
-| `%%IMG_SETTINGS%%` | The Gears settings page with the three options visible. This is the actual selling point over a hardcoded sound mod, and it proves Gears support at a glance. |
+| `HeadshotHero.jpg` | Title card: the shot lined up on a zombie, bullet hole through the wordmark. The thumbnail people judge the mod by. A sound mod has nothing to photograph, so it sells the moment instead of the feature. |
+| `HeadshotOptions.jpg` | The Gears settings page with all four options visible, including the Voice selector. This is the actual selling point over a hardcoded sound mod, and it proves Gears support at a glance. Chance reads 100 because the shot was taken during the video recording - the caption says so, otherwise it contradicts the "10% by default" line above it. |
 
-A short **video or GIF** is worth more than either image here: this is an audio mod, and no
-screenshot conveys a sound. If you record one, put it in the Videos tab and it becomes the
-page's strongest asset.
+**To swap an image:** drop the new file in `nexus/images/` under the same name, commit, push.
+The description needs no edit and the mod page updates on its next load.
+
+- **JPEG, max 1600 px wide, `-q:v 3`:**
+  ```
+  ffmpeg -y -i in.png -vf "scale='min(1600,iw)':-2" -q:v 3 out.jpg
+  ```
+  The 1080p PNG originals are ~2.2-2.5 MB each; converted the pair is ~550 KB.
+- **Keep the filenames stable.** They are baked into the description; renaming one silently
+  breaks a live mod page.
+- **Push before pasting the description.** The URLs resolve only once `nexus/images/` is on
+  GitHub.
+- **Still upload the screenshots to the Images tab as well.** The gallery, the thumbnail and
+  the search preview come from there, not from the description.
+
+## Video
+
+The description embeds the demo with `[youtube]H2DeWbkMPXw[/youtube]`
+(<https://www.youtube.com/watch?v=H2DeWbkMPXw>). For an audio mod this is worth more than
+both screenshots put together - it is the only asset that actually conveys the sounds.
+
+**Check it in the Nexus preview before saving.** The exact tag set Nexus accepts is not
+publicly documented, and `[youtube]` is the one tag in this file that is not plain BBCode. If
+it does not render, replace that block with a plain `[url=https://www.youtube.com/watch?v=H2DeWbkMPXw]…[/url]`
+line and add the video to the mod page's **Videos** tab instead.
 
 ## Notes
 
@@ -41,11 +62,16 @@ page's strongest asset.
 
 Settled, recorded here so it does not have to be re-derived:
 
-- The clip is **ElevenLabs** output, generated on a **paid plan**, which covers commercial
+- Both clips are **ElevenLabs** output, generated on a **paid plan**, which covers commercial
   use and redistribution of the generated audio. Attribution to ElevenLabs is a free-tier
   requirement and does not apply.
-- The voice was **designed from tags**, not cloned from a recording, so it is not a
+- The voices were **designed from tags**, not cloned from a recording, so they are not a
   likeness of any person and in particular not of FPSDoug.
+- **The "send me voice ideas" offer in the description is bounded on purpose.** Generating a
+  new designed voice costs nothing but time; cloning a real person's voice is a different
+  thing entirely (consent, likeness rights, and ElevenLabs' own Voice Cloning terms all
+  apply), so the answer to that request is the Custom option, not a shipped file. Keep that
+  distinction in the wording if the section is ever rewritten.
 - "Boom headshot" is credited to *Pure Pwnage* in the description as an homage. That is
   courtesy, not a licensing obligation: a short catchphrase carries no protection on its
   own, and the delivery here is an independent generated voice.

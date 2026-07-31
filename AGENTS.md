@@ -19,7 +19,7 @@ when the player lands a fatal headshot. Three things make it more than a one-lin
 
 | Path | What |
 |---|---|
-| `BOOMHEADSHOT/` | The deployable 7DTD mod: `ModInfo.xml`, `ModSettings.xml` (Gears), `BoomHeadshot.dll`, `Config/Localization.csv`, `Resources/BOOM_HEADSHOT.wav` |
+| `BOOMHEADSHOT/` | The deployable 7DTD mod: `ModInfo.xml`, `ModSettings.xml` (Gears), `BoomHeadshot.dll`, `Config/Localization.csv`, `Resources/BOOM_HEADSHOT.wav` + `…_FEMALE.wav` |
 | `src/dll/` | C# Harmony source + `.csproj` |
 | `src/audio/` | Source `.mp3` and the localization generator |
 | `nexus/` | Nexus mod page description (BBCode) and its notes |
@@ -65,7 +65,12 @@ the matching `docs/` file in the same commit.
    re-entered.
 2. **Audio** - `Boom.LoadWav` walks the RIFF chunks, converts samples to `float[]`, then
    `AudioClip.Create(name, samples/channels, channels, rate, false)` + `SetData`. Played
-   on a lazily created `DontDestroyOnLoad` GameObject with `spatialBlend = 0`.
+   on a lazily created `DontDestroyOnLoad` GameObject with `spatialBlend = 0`. Three
+   voices: the two clips in `Resources/`, plus player-supplied WAVs in
+   `GameIO.GetUserGameDataDir()/BOOMHEADSHOT/` - **every `.wav` there is a candidate and one
+   is drawn at random per headshot**. Each file is cached on size+timestamp; a rejected file
+   is logged and skipped for that roll, and only when no candidate is left does the mod show
+   an in-game popup and fall back to the male clip.
 3. **Settings** - `Settings.EnsureGears` finds the `GearsAPI` assembly in
    `AppDomain.CurrentDomain.GetAssemblies()` and walks
    `GearsSettingsManager.GetGearsMod(name) → GlobalSettings → GetTab → GetCategory →
@@ -84,9 +89,13 @@ the matching `docs/` file in the same commit.
 - **Add/fix a translation** → `src/audio/gen_localization.py`, then
   `python src/audio/gen_localization.py`. Never hand-edit the CSV: unquoted commas shift
   every later language column.
-- **Replace the sound** → drop a new `.mp3` into `src/audio/`, re-run the ffmpeg command in
-  `docs/build-and-release.md`. The parser also accepts 8/16/24-bit PCM and 32-bit float, so
-  a different source format is fine.
+- **Replace a shipped sound** → drop a new `.mp3` into `src/audio/`, re-run the ffmpeg
+  command in `docs/build-and-release.md`. The parser also accepts 8/16/24-bit PCM and
+  32-bit float, so a different source format is fine.
+- **Add a voice** → a clip in `BOOMHEADSHOT/Resources/`, a value in the `Voice` selector's
+  `allowedValues` in `ModSettings.xml`, a member in `VoiceKind`, and a case in
+  `Settings.ReadVoice` + `Boom.GetBuiltInClip`. All four, or the selector offers a value
+  the DLL silently maps back to `Male`.
 - **Rebuild the DLL** → `cd src/dll && DOTNET_ROLL_FORWARD=LatestMajor dotnet build -c Release -o out`,
   then copy `out/BoomHeadshot.dll` into `BOOMHEADSHOT/` and into the live MO2 path.
 - **Test in-game** → close 7DTD (a running game locks the DLL), copy, relaunch through MO2.
