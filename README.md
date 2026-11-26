@@ -1,4 +1,4 @@
-# BOOM HEADSHOT - 7 Days to Die (V3.0)
+# BOOM HEADSHOT - 7 Days to Die (V3.4)
 
 ![BOOM HEADSHOT](nexus/images/HeadshotHero.jpg)
 
@@ -22,22 +22,13 @@ fires; the default is 10%.
 
 ## Tested game versions
 
-**1.1.0 was launched and played on V 3.0.0, V 3.0.1 and V 3.1.0.** Those three are the
-compatibility claim - not "3.x".
-
-Each version got both passes:
-
-- **Headless** (`-batchmode -nographics -dedicated`): mod loaded, Harmony applied, Gears
-  accepted the `Voice` setting, 0 errors, 0 exceptions, 0 XML problems.
-- **In game**: real headshots with all three voices, the random pick drawing different custom
-  files across kills, switching `Voice` in the Gears menu mid-session without a restart, and
-  a non-WAV file in the drop folder being named in the log instead of silently ignored.
+**1.2.0 was launched and played on V 3.4**, with Gears 8. That is the compatibility claim.
 
 ## Requirements
 
 - **EasyAntiCheat must be OFF** - this mod ships a Harmony DLL (`SkipWithAntiCheat` is
   set). Works in single-player and on private servers.
-- **[Gears](https://www.nexusmods.com/7daystodie/mods/4017)** - *optional*, only needed
+- **[Gears](https://www.nexusmods.com/7daystodie/mods/4017) 8** - *optional*, only needed
   for the in-game settings menu.
 - **Multiplayer:** client-side. Install it wherever you want to hear the sound.
 

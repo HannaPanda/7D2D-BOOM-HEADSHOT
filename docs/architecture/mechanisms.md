@@ -167,8 +167,15 @@ GearsSettingsManager.GetGearsMod("BOOMHEADSHOT")   // static, on GearsAPI.Settin
   .GetTab("BoomHeadshot")                           // IModGlobalSettings
   .GetCategory("Sound")                             // IGlobalModSettingsTab
   .GetSetting("Chance")                             // IGlobalModSettingsCategory
-  .CurrentValue                                     // IGlobalValueSetting -> string
+  .CurrentValue                                     // IGlobalValueSetting -> string (Gears <= 7)
+  .SettingValue                                     // concrete class, typed (Gears 8)
 ```
+
+**Gears 8** made the value interface generic (`IGlobalValueSetting<T>`), so the non-generic
+type no longer resolves and there is no `CurrentValue`. When the lookup comes back null the
+reader takes the public `SettingValue` property off the setting's concrete class (cached per
+setting) and turns it into a string with `CultureInfo.InvariantCulture`, so everything after
+`Read()` stays the same for both Gears versions.
 
 Three details that are easy to get wrong:
 

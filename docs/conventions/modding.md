@@ -41,10 +41,16 @@ one has cost real debugging time.
 
 - `ModSettings.xml` goes in the **mod root**, not `Config/`.
 - The mod is keyed by `ModInfo.xml`'s `<Name>` (`BOOMHEADSHOT`).
-- Control types used: `<Switch>` (two labelled values), `<Slider>` (`incrementalValuesInt`
-  or `incrementalValuesFloat` with `increment`/`minValue`/`maxValue`), `<Selector>`
-  (`arrayValues`). Every one of them exposes its value as a **string** through
-  `IGlobalValueSetting.CurrentValue`, so parse defensively and fall back to the C# default.
+- **Gears 8 (shipped with Smorgasbord for 7DTD 3.4) only loads `<ModSettings version="2">`.**
+  A file without the attribute is skipped with an `ERR [Gears] ... V1 schema` line and the
+  menu does not appear. Control types used: `<Switch type="bool">`, `<Slider type="int">`
+  with an `<Incremental increment= minValue= maxValue=/>` child, `<Selector type="string">`
+  with `<List allowedValues="..."/>` and `<Wrap wrap="true"/>`. Tooltips are a
+  `<Description key="..."/>` child. Parser: `Gears.SettingsManager.Settings.XmlLoading.XmlSettingsParserV2`.
+- Up to Gears 7 every control exposes its value as a **string** through
+  `IGlobalValueSetting.CurrentValue`; in Gears 8 that interface is generic, so the reader
+  falls back to the typed `SettingValue` (see `docs/architecture/mechanisms.md`). Either way,
+  parse defensively and fall back to the C# default.
 - **There is no text-input control.** The complete set is `ISliderGlobalSetting`,
   `ISwitchGlobalSetting`, `ISelectorGlobalSetting`, `IColorSelectorGlobalSetting`,
   `IControlBindingSetting`. Anything that needs a free-form value (a file path, a name)

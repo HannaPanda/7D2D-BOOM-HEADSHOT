@@ -1,17 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ModSettings>
+<ModSettings version="2">
   <Global>
     <Tab name="BoomHeadshot" displayKey="uiBoomHeadshotTab" tooltipKey="tipBoomHeadshotTab">
-      <Category name="Sound" displayKey="uiBoomHeadshotCategory" tooltipKey="tipBoomHeadshotCategory">
-        <Switch name="Enabled" displayKey="uiBoomHeadshotEnabled" tooltipKey="tipBoomHeadshotEnabled" defaultValue="True" leftValue="False" rightValue="True" />
-        <Selector name="Voice" displayKey="uiBoomHeadshotVoice" tooltipKey="tipBoomHeadshotVoice" defaultValue="Male" wrap="true">
-          <Property type="arrayValues" allowedValues="Male,Female,Custom" />
+      <Category name="Sound" displayKey="uiBoomHeadshotCategory">
+        <Description key="tipBoomHeadshotCategory" />
+        <Switch name="Enabled" displayKey="uiBoomHeadshotEnabled" type="bool" defaultValue="True">
+          <Description key="tipBoomHeadshotEnabled" />
+        </Switch>
+        <Selector name="Voice" displayKey="uiBoomHeadshotVoice" type="string" defaultValue="Male">
+          <Description key="tipBoomHeadshotVoice" />
+          <List allowedValues="Male,Female,Custom" />
+          <Wrap wrap="true" />
         </Selector>
-        <Slider name="Chance" displayKey="uiBoomHeadshotChance" tooltipKey="tipBoomHeadshotChance" defaultValue="10">
-          <Property increment="1" minValue="0" maxValue="100" type="incrementalValuesInt" />
+        <Slider name="Chance" displayKey="uiBoomHeadshotChance" type="int" defaultValue="10">
+          <Description key="tipBoomHeadshotChance" />
+          <Incremental increment="1" minValue="0" maxValue="100" />
         </Slider>
-        <Slider name="Volume" displayKey="uiBoomHeadshotVolume" tooltipKey="tipBoomHeadshotVolume" defaultValue="100">
-          <Property increment="5" minValue="0" maxValue="100" type="incrementalValuesInt" />
+        <Slider name="Volume" displayKey="uiBoomHeadshotVolume" type="int" defaultValue="100">
+          <Description key="tipBoomHeadshotVolume" />
+          <Incremental increment="5" minValue="0" maxValue="100" />
         </Slider>
       </Category>
     </Tab>

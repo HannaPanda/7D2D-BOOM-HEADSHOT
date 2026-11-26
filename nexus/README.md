@@ -1,8 +1,14 @@
 # Nexus mod page assets
 
-`description.bbcode` is the source of truth for the Nexus Mods description. Edit it here,
-then paste it into the mod page's description field. The rich-text editor converts the
-BBCode correctly on paste, so no mode switch is needed.
+`description.bbcode` is the source of truth for the Nexus Mods description. Edit it here;
+every release tag sends it to the mod page through the v3 API (see
+`docs/build-and-release.md`), so an edit made on the website is overwritten by the next tag.
+Pasting by hand is only needed while the Nexus automation is switched off. The rich-text
+editor converts the BBCode correctly on paste, so no mode switch is needed.
+
+The **Changelog** band at the end is hand-maintained and belongs to every release: add the
+new version before tagging, player-visible changes only, and keep the latest one or two
+versions (the full history is linked).
 
 ## Images
 

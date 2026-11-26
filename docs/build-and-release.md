@@ -14,7 +14,7 @@ DOTNET_ROLL_FORWARD=LatestMajor dotnet build -c Release -o out
 ```
 
 Copy `out/BoomHeadshot.dll` into `BOOMHEADSHOT/` and into the live MO2 deployment at
-`C:\Modlists\Smorgasbord\mods\BOOM HEADSHOT\BOOMHEADSHOT\`. **Close 7DTD first**, a running
+`C:\Modlists\Smorgasbord-3.4\mods\[NoDelete]BOOM HEADSHOT\BOOMHEADSHOT\`. **Close 7DTD first**, a running
 game holds a lock on the file.
 
 A clean build proves the API usage against the real game assemblies. It proves nothing about
@@ -77,11 +77,16 @@ CI (`.github/workflows/release.yml`) packages and publishes on a version tag:
    `nexus/description.bbcode` is only valid for the exact DLL it was run against - a Harmony
    patch whose target signature moved is the one thing that breaks silently on a new game
    build. Pure text or `.wav` changes do not invalidate it.
-1. Bump `<Version>` in `BOOMHEADSHOT/ModInfo.xml`, update `CHANGELOG.md`.
+1. Bump `<Version>` in `BOOMHEADSHOT/ModInfo.xml`, update `CHANGELOG.md`, the tested
+   version in `README.md` and the release body, and the hand-maintained **Changelog** band
+   in `nexus/description.bbcode` (player-facing, latest one or two versions; it is *not*
+   generated from `CHANGELOG.md`).
 2. `git tag vX.Y.Z && git push origin vX.Y.Z`.
 3. The workflow validates every XML, checks the installable structure (ModInfo, DLL, wav
    present; no `meta.ini`), zips `BOOMHEADSHOT` with the mod folder at the zip root, and
-   publishes a GitHub Release with the zip attached.
+   publishes a GitHub Release with the zip attached. With the Nexus variable set it then
+   uploads the zip, appends this version's `CHANGELOG.md` bullets to the Nexus Changelogs
+   tab, and replaces the mod page description with `nexus/description.bbcode`.
 
 CI cannot build the DLL (no game install on the runner), so `BOOMHEADSHOT/BoomHeadshot.dll`
 and the `.wav` stay committed. Removing them would produce an incomplete release zip.
@@ -97,8 +102,8 @@ Mod page checklist:
 - Tick **"contains a DLL"** and state that **EasyAntiCheat must be off**.
 - Disclose the **AI-generated audio** (ElevenLabs, paid plan, voice designed by tags rather
   than cloned) and the AI-assisted code, as `nexus/description.bbcode` already does.
-- Description: paste `nexus/description.bbcode` into the **BBCode** view of the editor, not
-  the rich-text view. The screenshots are hotlinked out of `nexus/images/` in this repo, so
+- Description: paste `nexus/description.bbcode` into the editor (the rich-text view
+  converts the BBCode correctly; later tags update it automatically). The screenshots are hotlinked out of `nexus/images/` in this repo, so
   **push before pasting** or they render broken; the `[youtube]` embed needs a look in the
   Nexus preview. Details in `nexus/README.md`.
 - Also upload the screenshots to the **Images** tab and the demo to the **Videos** tab - the
@@ -115,3 +120,14 @@ Every tag then pushes a new version through
 [`Nexus-Mods/upload-action`](https://github.com/Nexus-Mods/upload-action). The tag becomes
 the Nexus version with the leading `v` stripped. The step is skipped while
 `NEXUSMODS_FILE_ID` is unset, so tagging is safe before the mod page exists.
+
+Two more things happen on the same tag, both keyed to the mod UID in the workflow's
+`NEXUS_MOD_UID` (the v3 API wants the UID, not the number in the page URL):
+
+- **Changelogs tab**: the bullets of this version's `CHANGELOG.md` section, one entry per
+  bullet, Markdown stripped. The endpoint only appends, so re-running a tag posts the lines
+  twice. Write those bullets for players - they are what the tab shows.
+- **Description**: `nexus/description.bbcode` is sent as is through the v3 `PATCH
+  /mods/{uid}` endpoint (marked Experimental by Nexus). The repo file is therefore the only
+  place the description is edited; a change made on the website is overwritten by the next
+  tag. Images are hotlinked from `main`, so they must be pushed before the tag.

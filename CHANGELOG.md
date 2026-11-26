@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-11-26
+
+- **Built for 7 Days to Die V 3.4.**
+- **Works with Gears 8.** Gears 8 only loads the new settings format, so with 1.1.0 the
+  BOOM HEADSHOT page was missing from the Mods menu and the mod ran on its defaults. The
+  page is back with the same four settings (Enabled, Voice, Chance, Volume), and changes
+  still apply on the next headshot without a restart.
+- Defaults, voices and the custom sound folder are unchanged.
+- **Tested on V 3.4.**
+
 ## 1.1.0 - 2026-07-31
 
 - **Voice selector**: `Male` (the original clip), `Female` (new), or `Custom`. Exposed as a

@@ -1,10 +1,10 @@
-# AGENTS.md - BOOM HEADSHOT (7 Days to Die V3.0 mod)
+# AGENTS.md - BOOM HEADSHOT (7 Days to Die V3.4 mod)
 
 Onboarding for AI agents working on this repo. Read this first.
 
 ## What this project is
 
-A small client-side mod for **7 Days to Die V3.0**: a "BOOM HEADSHOT!!" sound bite plays
+A small client-side mod for **7 Days to Die V3.4**: a "BOOM HEADSHOT!!" sound bite plays
 when the player lands a fatal headshot. Three things make it more than a one-liner:
 
 - **Kill detection** via a single Harmony prefix on `EntityAlive.Kill(DamageResponse)`.
@@ -46,7 +46,7 @@ the matching `docs/` file in the same commit.
 - **Game**: `C:\Steam\steamapps\common\7 Days To Die` - `Assembly-CSharp.dll` and
   `LogLibrary.dll` under `7DaysToDie_Data\Managed\`, Harmony under `Mods\0_TFP_Harmony\`.
 - **Live deployment** (MO2 "Smorgasbord" modlist):
-  `C:\Modlists\Smorgasbord\mods\BOOM HEADSHOT\BOOMHEADSHOT\`
+  `C:\Modlists\Smorgasbord-3.4\mods\[NoDelete]BOOM HEADSHOT\BOOMHEADSHOT\`
   - this is the running copy; the repo's `BOOMHEADSHOT/` mirrors it. **Keep them in sync.**
   - MO2 maps the *contents* of `mods\BOOM HEADSHOT\` into the game Mods folder, which is
     why the real mod sits one level down in `BOOMHEADSHOT\`. The live tree also has an
@@ -74,7 +74,8 @@ the matching `docs/` file in the same commit.
 3. **Settings** - `Settings.EnsureGears` finds the `GearsAPI` assembly in
    `AppDomain.CurrentDomain.GetAssemblies()` and walks
    `GearsSettingsManager.GetGearsMod(name) → GlobalSettings → GetTab → GetCategory →
-   GetSetting`, reading `IGlobalValueSetting.CurrentValue`. The tab/category/setting names
+   GetSetting`, reading `IGlobalValueSetting.CurrentValue` on Gears 7 and the typed
+   `SettingValue` on Gears 8 (see `docs/architecture/mechanisms.md`). The tab/category/setting names
    must match `BOOMHEADSHOT/ModSettings.xml`, and the mod name must match
    `ModInfo.xml`'s `<Name>`.
 
@@ -104,10 +105,14 @@ the matching `docs/` file in the same commit.
 
 ## Release flow
 
-1. Bump `<Version>` in `BOOMHEADSHOT/ModInfo.xml`, update `CHANGELOG.md`.
+1. Bump `<Version>` in `BOOMHEADSHOT/ModInfo.xml`, update `CHANGELOG.md`, the tested
+   version in `README.md` and the release body, and the hand-maintained Changelog band in
+   `nexus/description.bbcode`.
 2. `git tag vX.Y.Z && git push origin vX.Y.Z`.
 3. CI validates XML, checks the installable structure, builds an MO2/Vortex zip (mod folder
-   at zip root, forward slashes), publishes a GitHub Release, and then uploads to Nexus.
+   at zip root, forward slashes), publishes a GitHub Release, and then uploads to Nexus:
+   the file, this version's `CHANGELOG.md` bullets for the Changelogs tab, and
+   `nexus/description.bbcode` as the mod page description.
 
 **Nexus automation** (Settings → Secrets and variables → Actions):
 
